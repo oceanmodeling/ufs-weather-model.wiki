@@ -1,7 +1,41 @@
-| Component | Build  | Tested   | Issues  | RTs |
-|-----------|--------|----------|---------|-----|
-| ADCIRC    | Done   | Partly   | `florence_hsofs_atm2adc` test case is not working with CMEPS mediator due to the issue in the definition of weir nodes/boundaries - looking to ADCIRC Prep code to fix it | |
-| FVCOM     | Done   | No       | The ghost elements need to be removed from ESMF Mesh to make it compatible with CMEPS. The NUOPC "cap" also need to be finalized. | |
-| SCHISM    | Done   | Done     | Still working on bringing three-components coupled configuration `ike_shinnecock.atm2sch2ww3` test configuration as RT  | |
-| ROMS      | Done   | Done     | N/A        | coastal_irene_atm2roms |
-| WW3       | Done   | Partly   | The same WW3 version shipped with ufs-weather-model is used with coastal configurations. `coastal_ike_shinnecock_atm2ww3`is currently working but output needs to be checked and requires configuration changes to write output. ||
+**List of Model Components:**
+
+| Component | Build  | Tested   | Issues  |
+|-----------|--------|----------|---------|
+| ADCIRC    | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
+| FVCOM     | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
+| SCHISM    | Done   | Done     | Trying to finalize the RTs and check export states. |
+| ROMS      | Done   | Done     | It will be tested with [roms_test](https://github.com/myroms/roms_test/tree/feature/ufs) |
+| WW3       | Done   | Partly   | Trying to finalize the RTs and resolve the issue with standalone test |
+
+**List of Regression Tests:**
+**C:** Connector
+**D:** Driver (for standalone tests)
+**M:** Mediator
+
+| RT | Active Components | C / D / M | Status | Issues |
+|----|-------------------|------------------------------|--------|--------|
+| coastal_florence_hsofs_atm2adc | DATM+ADCIRC | M | Testing | Trying to use unstructured data through CDEPS |
+| coastal_ike_shinnecock_atm2adc | DATM+ADCIRC | M | Testing | |
+| coastal_florence_hsofs.atm2adc2ww3 | DATM+ADCIRC+WW3 | | N/A | |
+| coastal_ike_shinnecock.atm2adc2ww3 | DATM+ADCIRC+WW3 | | N/A | |
+| coastal_florence_hsofs.pam2adc | PAHM+ADCIRC | | N/A | |
+| coastal_sandy_shinnecock.pam2adc | PAHM+ADCIRC | | N/A | |
+| coastal_florence_hsofs.pam2adc2ww3 | PAHM+ADCIRC+WW3 | | N/A | |
+| coastal_sandy_shinnecock.pam2adc2ww3 | PAHM+ADCIRC+WW3 | | N/A | |
+| coastal_scituateharbor_atm2fvc | DATM+FVCOM | M | Testing | Need to have WW3 configuration to test export states |
+| coastal_florence_hsofs.atm2sch | DATM+SCHISM | | N/A | |
+| coastal_ike_shinnecock_atm2sch | DATM+SCHISM | M | Testing | |
+| coastal_florence_hsofs.atm2sch2ww3 | DATM+SCHISM+WW3 | | N/A | |
+| coastal_ike_shinnecock_atm2sch2ww3 | DATM+SCHISM+WW3 | | N/A | |
+| coastal_florence_hsofs_sch_pam   | PAHM+SCHISM | Internal | Testing | Missing input files and also configuration needs fix |
+| coastal_sandy_shinnecock_sch_pam | PAHM+SCHISM | Internal | Testing | Configuration needs fix |
+| coastal_florence_hsofs_pam2sch   | PAHM+SCHISM | M | Testing | | Missing input files and also configuration needs fix |
+| coastal_sandy_shinnecock_pam2sch | PAHM+SCHISM | M | Testing | | Configuration needs fix |
+| coastal_florence_hsofs.pam2sch2ww3 | PAHM+SCHISM+WW3 | baseline |
+| coastal_sandy_shinnecock_pam2sch2ww3 | | N/A | |
+| coastal_irene_atm2roms | DATM+ROMS | M | Done | | Needs to test with new roms-tests repository and adjust RT |
+| coastal_ike_shinnecock_ww3     | WW3 | D | Testing | All input zero. Takis is looking to it |
+| coastal_ike_shinnecock_atm2ww3 | DATM+WW3 | M | Testing | It is working and configuration is updated to use mesh cap in WW3 side. Now writes netcdf output. |
+
+
