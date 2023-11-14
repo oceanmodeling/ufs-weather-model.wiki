@@ -23,7 +23,7 @@
 | RT | Active Components | C / D / I / M  | Status | Issues |
 |----|-------------------|------------------------------|--------|--------|
 | coastal_florence_hsofs_atm2adc | DATM+ADCIRC | M | Testing | Trying to use unstructured data through CDEPS |
-| **coastal_ike_shinnecock_atm2adc** | DATM+ADCIRC | M | Done | None |
+| **coastal_ike_shinnecock_atm2adc** | DATM+ADCIRC | M | Done | No |
 | coastal_florence_hsofs.atm2adc2ww3 | DATM+ADCIRC+WW3 | M | N/A | |
 | coastal_ike_shinnecock.atm2adc2ww3 | DATM+ADCIRC+WW3 | M | N/A | |
 | coastal_florence_hsofs.pam2adc | PAHM+ADCIRC | ?| N/A | |
