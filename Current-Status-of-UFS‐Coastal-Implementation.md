@@ -4,7 +4,7 @@
 |-----------|--------|----------|---------|
 | ADCIRC    | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
 | FVCOM     | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
-| SCHISM    | Done   | Done     | Trying to finalize the RTs and check export states. |
+| SCHISM    | Done   | Done     | Trying to finalize the RTs. |
 | ROMS      | Done   | Done     | None. It is fully functional. |
 | WW3       | Done   | Partly   | Trying to finalize the RTs and resolve the issue with standalone test |
 
@@ -23,7 +23,7 @@
 | RT | Active Components | C / D / I / M  | Status | Issues |
 |----|-------------------|------------------------------|--------|--------|
 | coastal_florence_hsofs_atm2adc | DATM+ADCIRC | M | Testing | Trying to use unstructured data through CDEPS |
-| coastal_ike_shinnecock_atm2adc | DATM+ADCIRC | M | Testing | |
+| **coastal_ike_shinnecock_atm2adc** | DATM+ADCIRC | M | Done | None |
 | coastal_florence_hsofs.atm2adc2ww3 | DATM+ADCIRC+WW3 | M | N/A | |
 | coastal_ike_shinnecock.atm2adc2ww3 | DATM+ADCIRC+WW3 | M | N/A | |
 | coastal_florence_hsofs.pam2adc | PAHM+ADCIRC | ?| N/A | |
@@ -32,17 +32,17 @@
 | coastal_sandy_shinnecock.pam2adc2ww3 | PAHM+ADCIRC+WW3 | ? | N/A | |
 | coastal_scituateharbor_atm2fvc | DATM+FVCOM | M | Testing | Need to have WW3 configuration to test export states |
 | coastal_florence_hsofs.atm2sch | DATM+SCHISM | ? | N/A | |
-| coastal_ike_shinnecock_atm2sch | DATM+SCHISM | M | Testing | |
+| **coastal_ike_shinnecock_atm2sch** | DATM+SCHISM | M | Done | No |
 | coastal_florence_hsofs.atm2sch2ww3 | DATM+SCHISM+WW3 | ? | N/A | |
-| coastal_ike_shinnecock_atm2sch2ww3 | DATM+SCHISM+WW3 | ? | N/A | |
+| **coastal_ike_shinnecock_atm2sch2ww3** | DATM+SCHISM+WW3 | M | Done | No |
 | coastal_florence_hsofs_sch_pam   | PAHM+SCHISM | I | Testing | Missing input files and also configuration needs fix |
 | coastal_sandy_shinnecock_sch_pam | PAHM+SCHISM | I | Testing | Configuration needs fix |
 | coastal_florence_hsofs_pam2sch   | PAHM+SCHISM | M | Testing | | Missing input files and also configuration needs fix |
 | coastal_sandy_shinnecock_pam2sch | PAHM+SCHISM | M | Testing | | Configuration needs fix |
 | coastal_florence_hsofs.pam2sch2ww3 | PAHM+SCHISM+WW3 | M | Testing | | Missing input files and also configuration needs fix |
 | coastal_sandy_shinnecock_pam2sch2ww3 | PAHM+SCHISM+WW3 | ? | N/A | |
-| coastal_irene_atm2roms | DATM+ROMS | M | Done | No |
+| **coastal_irene_atm2roms** | DATM+ROMS | M | Done | No |
 | coastal_ike_shinnecock_ww3     | WW3 | D | Testing | All input zero. Takis is looking to it |
-| coastal_ike_shinnecock_atm2ww3 | DATM+WW3 | M | Testing | It is working and configuration is updated to use mesh cap in WW3 side. Now writes netcdf output. |
+| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No |
 
 
