@@ -43,7 +43,7 @@
 | coastal_sandy_shinnecock_pam2sch2ww3 | PAHM+SCHISM+WW3 | ? | N/A | | |
 | **coastal_irene_atm2roms** | DATM+ROMS | M | Done | [Issue #1](https://github.com/oceanmodeling/roms/issues/1) | |
 | coastal_ike_shinnecock_ww3     | WW3 | D | Testing | All input zero. Takis is looking to it | |
-| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | |
+| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | [Issue #3](https://github.com/oceanmodeling/WW3/issues/3) | |
 
 
 **Baseline Directory:**
