@@ -2,11 +2,11 @@
 
 | Component | Build  | Tested   | Issues  |
 |-----------|--------|----------|---------|
-| ADCIRC    | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
-| FVCOM     | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
-| SCHISM    | Done   | Done     | Trying to finalize the RTs. |
-| ROMS      | Done   | Done     | None. It is fully functional. |
-| WW3       | Done   | Partly   | Trying to finalize the RTs and resolve the issue with standalone test |
+| [ADCIRC](https://github.com/oceanmodeling/adcirc) | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
+| [FVCOM](https://github.com/oceanmodeling/fvcom) | Done   | Partly   | Trying to finalize the RTs and check export states. NUOPC "cap" needs to be cleaned. |
+| [SCHISM](https://github.com/oceanmodeling/schism) & [SCHISM-ESMF](https://github.com/oceanmodeling/schism-esmf) | Done   | Done     | Trying to finalize the RTs. |
+| [ROMS](https://github.com/oceanmodeling/roms) | Done   | Done     | None. It is fully functional. |
+| [WW3](https://github.com/oceanmodeling/ww3) | Done   | Partly   | Trying to finalize the RTs and resolve the issue with standalone test |
 
 **List of Regression Tests:**
 
