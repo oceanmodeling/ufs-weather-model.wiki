@@ -42,7 +42,7 @@
 | coastal_florence_hsofs.pam2sch2ww3 | PAHM+SCHISM+WW3 | M | Testing | Missing input files and also configuration needs fix | |
 | coastal_sandy_shinnecock_pam2sch2ww3 | PAHM+SCHISM+WW3 | ? | N/A | | |
 | **coastal_irene_atm2roms** | DATM+ROMS | M | Done | No | |
-| coastal_ike_shinnecock_ww3     | WW3 | D | Testing | No | |
+| **coastal_ike_shinnecock_ww3** | WW3 | D | Testing | No | |
 | **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | |
 
 
