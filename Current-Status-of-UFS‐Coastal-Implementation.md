@@ -4,7 +4,7 @@
 |-----------|--------|----------|---------|
 | [ADCIRC](https://github.com/oceanmodeling/adcirc) | Done   | Partly   | None |
 | [FVCOM](https://github.com/oceanmodeling/fvcom) | Done   | Partly   | None |
-| [SCHISM](https://github.com/oceanmodeling/schism) & [SCHISM-ESMF](https://github.com/oceanmodeling/schism-esmf) | Partly   | Done     | None |
+| [SCHISM](https://github.com/oceanmodeling/schism) & [SCHISM-ESMF](https://github.com/oceanmodeling/schism-esmf) | Done   | Partly     | None |
 | [ROMS](https://github.com/oceanmodeling/roms) | Done   | Done     | None |
 | [WW3](https://github.com/oceanmodeling/ww3) | Done   | Done   | None |
 
