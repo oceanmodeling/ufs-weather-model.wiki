@@ -41,10 +41,11 @@
 | coastal_sandy_shinnecock_pam2sch | PAHM+SCHISM | M | Testing | Configuration needs fix | |
 | coastal_florence_hsofs.pam2sch2ww3 | PAHM+SCHISM+WW3 | M | Testing | Missing input files and also configuration needs fix | |
 | coastal_sandy_shinnecock_pam2sch2ww3 | PAHM+SCHISM+WW3 | ? | N/A | | |
-| **coastal_irene_atm2roms** | DATM+ROMS | M | Done | https://github.com/oceanmodeling/roms/issues/1 | |
-| coastal_ike_shinnecock_ww3     | WW3 | D | Testing | https://github.com/oceanmodeling/WW3/issues/2 | |
-| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | https://github.com/oceanmodeling/WW3/issues/3 | |
+| **coastal_irene_atm2roms** | DATM+ROMS | M | Done | No | |
+| coastal_ike_shinnecock_ww3     | WW3 | D | Testing | No | |
+| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | |
 
 
 **Baseline Directory:**
-- **Orion:**
+The baselines are only generated for the tests that are marked as bold in the above list. These tests are tested well and known as they are working without any issue.
+- **Hercules:**
