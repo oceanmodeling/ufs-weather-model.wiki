@@ -7,6 +7,7 @@
 | [SCHISM](https://github.com/oceanmodeling/schism) & [SCHISM-ESMF](https://github.com/oceanmodeling/schism-esmf) | Done   | Partly     | None |
 | [ROMS](https://github.com/oceanmodeling/roms) | Done   | Done     | None |
 | [WW3](https://github.com/oceanmodeling/ww3) | Done   | Done   | None |
+| [PAHM](https://github.com/noaa-ocs-modeling/PaHM) | Done   | Partly   | None |
 
 **List of Regression Tests:**
 
