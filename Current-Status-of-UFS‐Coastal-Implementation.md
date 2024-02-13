@@ -1,3 +1,6 @@
+Supported Components and Regression Tests
+=========================================
+
 **List of Model Components:**
 
 | Component | Build  | Tested   | Issues  |
@@ -47,6 +50,11 @@
 | **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | |
 
 
-**Baseline Directory:**
+Testing
+=======
 The baselines are only generated for the tests that are marked as bold in the above list. These tests are tested well and known as they are working without any issue.
 - **Hercules:**
+```
+RT directory: /work2/noaa/nems/tufuk/RT
+Baseline Directory: /work2/noaa/nems/tufuk/RT/NEMSfv3gfs/develop-20240126
+```
