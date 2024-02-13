@@ -52,7 +52,11 @@ Supported Components and Regression Tests
 
 Testing
 =======
-The baselines are only generated for the tests that are marked as bold in the above list. These tests are tested well and known as they are working without any issue.
+The baselines are only generated for the tests that are marked as bold in the above list.
+
+- **Orion:**
+```
+```
 - **Hercules:**
 ```
 RT directory: /work2/noaa/nems/tufuk/RT
