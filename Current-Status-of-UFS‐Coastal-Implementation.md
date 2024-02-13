@@ -34,7 +34,7 @@ Supported Components and Regression Tests
 | coastal_sandy_shinnecock.pam2adc | PAHM+ADCIRC | ? | N/A | | |
 | coastal_florence_hsofs.pam2adc2ww3 | PAHM+ADCIRC+WW3 | ? | N/A | | |
 | coastal_sandy_shinnecock.pam2adc2ww3 | PAHM+ADCIRC+WW3 | ? | N/A | | |
-| **coastal_scituateharbor_atm2fvc** | DATM+FVCOM | M | Done | https://github.com/oceanmodeling/FVCOM/issues/1 | |
+| **coastal_scituateharbor_atm2fvc** | DATM+FVCOM | M | Done | No | |
 | coastal_florence_hsofs.atm2sch | DATM+SCHISM | ? | N/A | | |
 | **coastal_ike_shinnecock_atm2sch** | DATM+SCHISM | M | Done | No | |
 | coastal_florence_hsofs.atm2sch2ww3 | DATM+SCHISM+WW3 | ? | N/A | | |
