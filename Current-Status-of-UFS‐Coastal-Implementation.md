@@ -27,7 +27,7 @@ Supported Components and Regression Tests
 | RT | Active Components | C / D / I / M  | Status | Issues | Has Baseline |
 |----|-------------------|------------------------------|--------|--------|--------------|
 | coastal_florence_hsofs_atm2adc | DATM+ADCIRC | M | Testing | Trying to use unstructured data through CDEPS | |
-| **coastal_ike_shinnecock_atm2adc** | DATM+ADCIRC | M | Done | No | Yes |
+| **coastal_ike_shinnecock_atm2adc** | DATM+ADCIRC | M | Done | No | Yes, PASS |
 | coastal_florence_hsofs.atm2adc2ww3 | DATM+ADCIRC+WW3 | M | N/A | | |
 | coastal_ike_shinnecock.atm2adc2ww3 | DATM+ADCIRC+WW3 | M | N/A | | |
 | coastal_florence_hsofs.pam2adc | PAHM+ADCIRC | ?| N/A | | |
@@ -36,7 +36,7 @@ Supported Components and Regression Tests
 | coastal_sandy_shinnecock.pam2adc2ww3 | PAHM+ADCIRC+WW3 | ? | N/A | | |
 | **coastal_scituateharbor_atm2fvc** | DATM+FVCOM | M | Done | No | Yes, FAIL https://github.com/oceanmodeling/FVCOM/issues/2 |
 | coastal_florence_hsofs.atm2sch | DATM+SCHISM | ? | N/A | | |
-| **coastal_ike_shinnecock_atm2sch** | DATM+SCHISM | M | Done | No | Yes |
+| **coastal_ike_shinnecock_atm2sch** | DATM+SCHISM | M | Done | No | Yes, PASS |
 | coastal_florence_hsofs.atm2sch2ww3 | DATM+SCHISM+WW3 | ? | N/A | | |
 | **coastal_ike_shinnecock_atm2sch2ww3** | DATM+SCHISM+WW3 | M | Done | No | Yes, FAIL https://github.com/oceanmodeling/schism/issues/2 |
 | coastal_florence_hsofs_sch_pam   | PAHM+SCHISM | I | Testing | Missing input files and also configuration needs fix | |
@@ -45,9 +45,9 @@ Supported Components and Regression Tests
 | coastal_sandy_shinnecock_pam2sch | PAHM+SCHISM | M | Testing | Configuration needs fix | |
 | coastal_florence_hsofs.pam2sch2ww3 | PAHM+SCHISM+WW3 | M | Testing | Missing input files and also configuration needs fix | |
 | coastal_sandy_shinnecock_pam2sch2ww3 | PAHM+SCHISM+WW3 | ? | N/A | | |
-| **coastal_irene_atm2roms** | DATM+ROMS | M | Done | No | Yes |
-| **coastal_ike_shinnecock_ww3** | WW3 | D | Testing | No | Yes |
-| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | Yes |
+| **coastal_irene_atm2roms** | DATM+ROMS | M | Done | No | Yes, PASS |
+| **coastal_ike_shinnecock_ww3** | WW3 | D | Testing | No | Yes, PASS |
+| **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | Yes, PASS |
 
 
 Testing
