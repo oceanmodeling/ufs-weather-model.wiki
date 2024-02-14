@@ -34,11 +34,11 @@ Supported Components and Regression Tests
 | coastal_sandy_shinnecock.pam2adc | PAHM+ADCIRC | ? | N/A | | |
 | coastal_florence_hsofs.pam2adc2ww3 | PAHM+ADCIRC+WW3 | ? | N/A | | |
 | coastal_sandy_shinnecock.pam2adc2ww3 | PAHM+ADCIRC+WW3 | ? | N/A | | |
-| **coastal_scituateharbor_atm2fvc** | DATM+FVCOM | M | Done | No | Yes |
+| **coastal_scituateharbor_atm2fvc** | DATM+FVCOM | M | Done | No | Yes, FAIL https://github.com/oceanmodeling/FVCOM/issues/2 |
 | coastal_florence_hsofs.atm2sch | DATM+SCHISM | ? | N/A | | |
 | **coastal_ike_shinnecock_atm2sch** | DATM+SCHISM | M | Done | No | Yes |
 | coastal_florence_hsofs.atm2sch2ww3 | DATM+SCHISM+WW3 | ? | N/A | | |
-| **coastal_ike_shinnecock_atm2sch2ww3** | DATM+SCHISM+WW3 | M | Done | No | Yes |
+| **coastal_ike_shinnecock_atm2sch2ww3** | DATM+SCHISM+WW3 | M | Done | No | Yes, FAIL https://github.com/oceanmodeling/schism/issues/2 |
 | coastal_florence_hsofs_sch_pam   | PAHM+SCHISM | I | Testing | Missing input files and also configuration needs fix | |
 | coastal_sandy_shinnecock_sch_pam | PAHM+SCHISM | I | Testing | Configuration needs fix | |
 | coastal_florence_hsofs_pam2sch   | PAHM+SCHISM | M | Testing | Missing input files and also configuration needs fix | |
