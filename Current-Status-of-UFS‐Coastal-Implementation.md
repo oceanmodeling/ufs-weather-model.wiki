@@ -56,6 +56,8 @@ The baselines are only generated for the tests that are marked as bold in the ab
 
 - **Orion:**
 ```
+RT directory: /work/noaa/nems/tufuk/RT
+Baseline Directory: /work/noaa/nems/tufuk/RT/NEMSfv3gfs/develop-20240126
 ```
 - **Hercules:**
 ```
