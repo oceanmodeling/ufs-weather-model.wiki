@@ -54,13 +54,20 @@ Testing
 =======
 The baselines are only generated for the tests that are marked as bold in the above list.
 
-- **Orion:**
+- **Frontera:**
 ```
-RT directory: /work/noaa/nems/tufuk/RT
-Baseline Directory: /work/noaa/nems/tufuk/RT/NEMSfv3gfs/develop-20240126
+RT Directory: /work2/01118/tg803972/frontera/RT
+Baseline Directory: /work2/01118/tg803972/frontera/RT/NEMSfv3gfs/develop-20240126
 ```
+
 - **Hercules:**
 ```
 RT directory: /work2/noaa/nems/tufuk/RT
 Baseline Directory: /work2/noaa/nems/tufuk/RT/NEMSfv3gfs/develop-20240126
+```
+
+- **Orion:**
+```
+RT directory: /work/noaa/nems/tufuk/RT
+Baseline Directory: /work/noaa/nems/tufuk/RT/NEMSfv3gfs/develop-20240126
 ```
