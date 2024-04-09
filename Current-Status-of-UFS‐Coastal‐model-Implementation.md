@@ -1,7 +1,6 @@
-Supported Components and Regression Tests
-=========================================
+## Supported Components and Regression Tests
 
-**List of Model Components:**
+### **List of Model Components:**
 
 | Component | Build  | Tested   | Issues  |
 |-----------|--------|----------|---------|
@@ -12,7 +11,7 @@ Supported Components and Regression Tests
 | [WW3](https://github.com/oceanmodeling/ww3) | Done   | Done   | None |
 | [PAHM](https://github.com/noaa-ocs-modeling/PaHM) | Done   | Partly   | None |
 
-**List of Regression Tests:**
+### **List of Regression Tests:**
 
 **C:** Connector
 
@@ -50,8 +49,8 @@ Supported Components and Regression Tests
 | **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | Yes, PASS |
 
 
-Testing
-=======
+## Testing
+
 The baselines are only generated for the tests that are marked as bold in the above list.
 
 - **Frontera:**
