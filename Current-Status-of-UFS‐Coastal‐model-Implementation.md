@@ -49,7 +49,7 @@
 | **coastal_ike_shinnecock_atm2ww3** | DATM+WW3 | M | Done | No | Yes, PASS |
 
 
-## Testing
+## Testing Platforms
 
 The baselines are only generated for the tests that are marked as bold in the above list.
 
