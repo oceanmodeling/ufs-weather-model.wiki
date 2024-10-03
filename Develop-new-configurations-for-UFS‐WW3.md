@@ -22,3 +22,5 @@ Run the rt.sh script from the tests directory:
 
 When the build and run are complete, modify the namelist or model_configure files and re-run by submitting the job_card file:
 
+`cd ufs-weather-model/tests`
+`./compile.sh "hercules" "-DAPP=CSTLW -DPDLIB=ON" coastal intel 0 0`
