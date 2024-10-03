@@ -1,30 +1,23 @@
-UFS-Coastal:
-Is  a modeling framework for coupled coastal applications and regional prediction systems
-Contains coupled model components that link the atmospheric, ocean and terrestrial realms under one common framework
-Contains data components and an ESMF/NUOPC based mediator component
-Includes two types of components
-1-way and 2-way coupled model components (coupled via the mediator)
-Data component that pass forcing data, as required, to the model components
-Uses the [spack-stack](https://github.com/JCSDA/spack-stack/tree/release/1.5.1) framework for its compilation and run-time requirements
-Includes full regression test capabilities for all model components
+UFS-Coastal is  a modeling framework for coupled coastal applications and regional prediction systems, contains coupled model components that link the atmospheric, ocean and terrestrial realms under one common framework, contains data components and an ESMF/NUOPC based mediator component, includes two types of components: 1) 1-way and 2-way coupled model components (coupled via the mediator);
+2) Data component that pass forcing data, as required, to the model components.
 
+#  UFS‐DATM+SCHISM+WW3
+[UFS-Coastal](https://github.com/oceanmodeling/ufs-weather-model)          
 
- UFS‐DATM+SCHISM+WW3
-URL:           https://github.com/oceanmodeling/ufs-weather-model
-Clone:        git clone --recurse-submodules https://github.com/oceanmodeling/ufs-weather-model
-                   (git clone --recurse-submodules https://github.com/oceanmodeling/ufs-weather-model.git -b feature/coastal_app)
+## To download the application use the “git” command:
 
-To download the application use the “git” command:
-git clone --recursive https://github.com/oceanmodeling/ufs-coastal.git
-This command will download UFS-Coastal and all its components into the directory “ufs-coastal”
+`git clone --recurse-submodules https://github.com/oceanmodeling/ufs-weather-model`
+                   (`git clone --recurse-submodules https://github.com/oceanmodeling/ufs-weather-model.git -b feature/coastal_app`)
+
+This command will download UFS-Coastal and all its components into the directory “ufs-weather-model”
 Pay attention to the “--recursive” option in the git command as it is required to successfully download model components that are defined as “submodules” in the application
-Omitting this option will result in empty directories in “ufs-coastal” for all the submodules
+Omitting this option will result in empty directories in “ufs-weather-model” for all the submodules
 
 If the user wants UFS-Coastal to be installed locally using another name, the above “git” command can be modified as:
-git clone --recursive https://github.com/oceanmodeling/ufs-coastal.git other_name
+git clone --recursive https://github.com/oceanmodeling/ufs-weather-model.git other_name
 where “other_name” is the directory name to download (clone) the application to (this does not affect how ufs-coastal is being used)
 
-Prerequisites
+## Prerequisites
  The application is exclusively designed to use the [spack-stack](https://github.com/JCSDA/spack-stack/tree/release/1.5.1) framework
 spack-stack needs to be installed in the HPC cluster, desktop or any other platform before UFS-Coastal can be used
 spack-stack installs all library dependencies and the “[Lmod](https://lmod.readthedocs.io/en/latest/)” module environment system that is used to load the required libraries for UFS-Coastal (spack-stack is not limited for UFS-Coastal usage only)
