@@ -28,30 +28,33 @@ A working MPI (Message Passing Interface) installation. Some common MPI librarie
 The MPI should be compatible with the compilers used (usually different versions of the libraries are installed in the host OS) – important 
 Recent versions of [git](https://git-scm.com/) and [git-tools](https://git-scm.com/downloads/guis)
 
-Compilers
+### Compilers
 [GNU](https://gcc.gnu.org/) family of compilers
 Version 8.x and above is recommended
 [Intel](https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpc-compiler.html#gs.55b9cs) family of compilers
 Version 19.x and above is recommended
 
-Platforms
+### Platforms
+Since the UFS Coastal is developed as a fork of the UFS Weather Model, the same platforms supported by the UFS Weather Model ([see list of suported platforms](https://ufs-weather-model.readthedocs.io/en/latest/CodeOverview.html#supported-platforms-and-compilers-for-running-the-ufs-weather-model)) is also used by the UFS Coastal.
+
 Supported are all [Tier 1](https://spack-stack.readthedocs.io/en/latest/PreConfiguredSites.html) HPC clusters (cloud clusters included)
 
 Modulefiles for preconfigured platforms are located in modulefiles/ufs_<platform>.<compiler>. For example, to load the modules from the ufs-coastal directory on MSU’s Hercules:
 
-cd ufs-coastal
-module use modulefiles
-module load ufs_hercules.intel
+`cd ufs-coastal`
+`module use modulefiles`
+`module load ufs_hercules.intel`
 
 
-Build System Interface
+## Build System Interface
 [CMake](https://cmake.org/) is used to drive the build (compilation) process
 Built-in cmake modules have been developed to drive all “application” based compilations
 The cmake modules are continually being updated to include all options available in model components (the goal is to be able to use the component(s) under a variety of different configurations)
 [Bash](https://www.gnu.org/software/bash/) scripting is used in the top level to drive the CMake build process and the configuration of a specific application supported in UFS-Coastal
-The ufs-coastal/tests/rt.sh script is used to compile and run a regression test case (pre-configured test cases)
-The ufs-coastal/tests/compile.sh script can be used to only compile the UFS-Coastal executable
-User is responsible to setup and configure all model components for the target application (done manually at this point)
+The ufs-weather-model/tests/rt.sh script is used to compile and run a regression test case (pre-configured test cases)
+The ufs-weather-model/tests/compile.sh script can be used to only compile the UFS-weather-model executable.
+
+User is responsible to setup and configure all model components for the target application 
 
 
 
@@ -60,7 +63,3 @@ User is responsible to setup and configure all model components for the target a
 
 
 
-
-Since the UFS Coastal is developed as a fork of the UFS Weather Model, the same platforms supported by the UFS Weather Model ([see list of suported platforms](https://ufs-weather-model.readthedocs.io/en/latest/CodeOverview.html#supported-platforms-and-compilers-for-running-the-ufs-weather-model)) is also used by the UFS Coastal.
-
-The prerequisite software libraries for building the UFS Coastal already exist in a centralized location on Level 1/pre configured systems, so users may skip dependency installation steps. On other systems, users will need to build the prerequisite libraries using [spack-stack](https://github.com/JCSDA/spack-stack). The extensive documentation about installing dependencies through the spack-stack can be found in [here](https://spack-stack.readthedocs.io/en/latest/).
