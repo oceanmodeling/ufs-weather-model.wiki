@@ -15,6 +15,9 @@ Clone the source code, then go into the tests directory:
 `cd ufs-weather-model (or the top level where you checked out the code)`
 `cd tests`
 
+![image](https://github.com/user-attachments/assets/19a84d22-4099-4db3-b8dc-2794960593a1)
+
+
 Modify the rt.sh script to put the output in a run directory where you have write permission:
 
 
