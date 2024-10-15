@@ -15,6 +15,8 @@ UFS-Coastal is  a modeling framework for coupled coastal applications and region
 * Pay attention to the “--recursive” option in the git command as it is required to successfully download model components that are defined as “submodules” in the application
 * Omitting this option will result in empty directories in “ufs-weather-model” for all the submodules
 
+To update the UFS-coastal in the folder of ufs-weather-model by using `git pull`
+
 If the user wants UFS-Coastal to be installed locally using another name, the above “git” command can be modified as:
 git clone --recursive https://github.com/oceanmodeling/ufs-weather-model.git other_name
 where “other_name” is the directory name to download (clone) the application to (this does not affect how ufs-coastal is being used)
@@ -59,39 +61,33 @@ The ufs-weather-model/tests/compile.sh script can be used to only compile the UF
 User is responsible to setup and configure all model components for the target application 
 
 
-## Regression tests
+## Use-case workflows
+
+# Use case: I want to start with an existing DATM+SCHISM+WW3 RT but swap out for my own atm data and mesh: 
+
 
 After cloning the UFS-Coastal, go to the test folder: 
 `cd ufs-weather-model/tests/`
 
 Modified the rt.sh in the folder:` DISKNM=/work/noaa/nems/tufuk/RT`
-Set the output folder to your own folder `dprefix=/work2/noaa/nos-surge/yunfangs/demo/stmp`
+Set the output folder to your own folder `dprefix=/work2/noaa/nos-surge/yunfangs/demo`
 
-![image](https://github.com/user-attachments/assets/68c3e002-86d5-49f1-a68b-d8f3b8191a54)
+![image](https://github.com/user-attachments/assets/cdb04e8e-2d50-4a09-a27a-71b588f78ae0)
 
-To compile the source codes:
-
-`./compile.sh "hercules" "-DAPP=CSTLS  -DNO_PARMETIS=OFF -DOLDIO=ON" coastal intel NO NO`
 
 To run the regression test 
 
 `./rt.sh -a nos-surge  -l rt_coastal.conf -c -k -n "coastal_ike_shinnecock_atm2sch2ww3 intel"`
 
-![image](https://github.com/user-attachments/assets/fccfaf76-a8e3-4c27-ab2f-95a70ab863fd)
+![image](https://github.com/user-attachments/assets/6d865a4e-7f39-479e-8e27-8ec1ec5874b0)
 
-To update the UFS-coastal in the folder of ufs-weather-model by using `git pull`
-
-The real work directory
-/work/noaa/nosofs/pvelissa/ufs-coastal/tests/build_fv3_coastal
 
 The executable file
-`fv3_coastal.exe`
+`fv3.exe`
 
 For UFS-coastall, it will have same executable for different configuration
 
-rt.conf runs in different platform
-
-The output directory
+The run directory
 
 /work/noaa/nosofs/pvelissa/ufs-coastal_tests/stmp/pvelissa/FV3_RT/rt_414440/coastal_ike_shinnecock_atm2sch_intel
 
@@ -136,3 +132,10 @@ total 7.0M
 In UFS-weather, It will find in the common location 
 The directory is created once in the regression test, by using “-c” to create a baseline in the directory
 , this baseline is for intel that will change for gnu and different for different platform
+
+
+# Use case: I want to creating a new configuration using compile.sh (datm+schism+ww3)
+
+To compile the source codes:
+
+`./compile.sh "hercules" "-DAPP=CSTLS  -DNO_PARMETIS=OFF -DOLDIO=ON" coastal intel NO NO`
