@@ -24,3 +24,7 @@ When the build and run are complete, modify the namelist or model_configure file
 
 `cd ufs-weather-model/tests`
 `./compile.sh "hercules" "-DAPP=CSTLW -DPDLIB=ON" coastal intel 0 0`
+![image](https://github.com/user-attachments/assets/cd2554ec-e4d8-456c-82ad-69cf5597757e)
+
+
+
