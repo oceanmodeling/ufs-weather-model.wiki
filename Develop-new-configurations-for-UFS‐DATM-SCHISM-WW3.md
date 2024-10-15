@@ -9,9 +9,11 @@ UFS-Coastal is  a modeling framework for coupled coastal applications and region
 `git clone --recurse-submodules https://github.com/oceanmodeling/ufs-weather-model`
                    (`git clone --recurse-submodules https://github.com/oceanmodeling/ufs-weather-model.git -b feature/coastal_app`)
 
-This command will download UFS-Coastal and all its components into the directory “ufs-weather-model”
-Pay attention to the “--recursive” option in the git command as it is required to successfully download model components that are defined as “submodules” in the application
-Omitting this option will result in empty directories in “ufs-weather-model” for all the submodules
+![image](https://github.com/user-attachments/assets/4845de0f-42bb-4166-a07e-0e7bb8c5656d)
+
+* This command will download UFS-Coastal and all its components into the directory “ufs-weather-model”
+* Pay attention to the “--recursive” option in the git command as it is required to successfully download model components that are defined as “submodules” in the application
+* Omitting this option will result in empty directories in “ufs-weather-model” for all the submodules
 
 If the user wants UFS-Coastal to be installed locally using another name, the above “git” command can be modified as:
 git clone --recursive https://github.com/oceanmodeling/ufs-weather-model.git other_name
@@ -63,15 +65,19 @@ After cloning the UFS-Coastal, go to the test folder:
 `cd ufs-weather-model/tests/`
 
 Modified the rt.sh in the folder:` DISKNM=/work/noaa/nems/tufuk/RT`
-Set the output folder `dprefix=/work/noaa/stmp/${USER}  /work/noaa/nosofs/yunfangs/ufs-ww3/stmp`
+Set the output folder to your own folder `dprefix=/work2/noaa/nos-surge/yunfangs/demo/stmp`
+
+![image](https://github.com/user-attachments/assets/68c3e002-86d5-49f1-a68b-d8f3b8191a54)
+
 To compile the source codes:
 
-`./compile.sh "orion" "-DAPP=CSTLS  -DNO_PARMETIS=OFF -DOLDIO=ON" coastal intel NO NO`
+`./compile.sh "hercules" "-DAPP=CSTLS  -DNO_PARMETIS=OFF -DOLDIO=ON" coastal intel NO NO`
 
 To run the regression test 
 
-`./rt.sh -a coast  -l rt_coastal.conf -c -k -n coastal_ike_shinnecock_atm2sch intel`
+`./rt.sh -a nos-surge  -l rt_coastal.conf -c -k -n "coastal_ike_shinnecock_atm2sch2ww3 intel"`
 
+![image](https://github.com/user-attachments/assets/fccfaf76-a8e3-4c27-ab2f-95a70ab863fd)
 
 To update the UFS-coastal in the folder of ufs-weather-model by using `git pull`
 
