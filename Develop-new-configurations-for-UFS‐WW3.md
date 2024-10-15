@@ -27,7 +27,9 @@ When the build and run are complete, modify the namelist or model_configure file
 
 `cd ufs-weather-model/tests`
 `./compile.sh "hercules" "-DAPP=CSTLW -DPDLIB=ON" coastal intel 0 0`
-![image](https://github.com/user-attachments/assets/cd2554ec-e4d8-456c-82ad-69cf5597757e)
+![image](https://github.com/user-attachments/assets/2609cf8b-c458-45d7-95fc-bd60bd1b2066)
 
+/work2/noaa/nos-surge/yunfangs/demo/stmp/yunfangs/FV3_RT/rt_3074887/coastal_ike_shinnecock_ww3_intel
+![image](https://github.com/user-attachments/assets/7069be69-d1c6-4d14-9b3a-6e8d06c88e48)
 
 
