@@ -79,7 +79,8 @@ To run the regression test
 
 `./rt.sh -a nos-surge  -l rt_coastal.conf -c -k -n "coastal_ike_shinnecock_atm2sch2ww3 intel"`
 
-![image](https://github.com/user-attachments/assets/6d865a4e-7f39-479e-8e27-8ec1ec5874b0)
+
+![image](https://github.com/user-attachments/assets/36e2174d-0651-40e8-a921-a9a0ed9f7635)
 
 
 The executable file
