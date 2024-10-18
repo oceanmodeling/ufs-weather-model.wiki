@@ -1,3 +1,8 @@
+*** 
+**WARNING**: THIS PAGE IS CURRENTLY IN ACTIVE DEVELOPMENT. USE THESE INSTRUCTIONS WITH CAUTION AT THIS TIME. CHECK BACK IN FOR A FINALIZED VERSION. 
+
+***
+
 An efficient way to build and run the UFS Weather Model is to use the regression test (`rt.sh`).
 
 It does not require a workflow, pre- or post-processing steps.
