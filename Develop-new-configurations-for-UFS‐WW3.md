@@ -37,4 +37,9 @@ When the build and run are complete, modify the namelist or model_configure file
 /work2/noaa/nos-surge/yunfangs/demo/stmp/yunfangs/FV3_RT/rt_3074887/coastal_ike_shinnecock_ww3_intel
 ![image](https://github.com/user-attachments/assets/7069be69-d1c6-4d14-9b3a-6e8d06c88e48)
 
+![image](https://github.com/user-attachments/assets/8908e516-d93a-4b6a-ba38-c2ed232f03e5)
 
+![image](https://github.com/user-attachments/assets/4b33a4b8-5ce4-47c5-8353-c4d112867a5c)
+![image](https://github.com/user-attachments/assets/ea41560f-94ae-43b3-a3c9-05f9c7fbd75f)
+
+![image](https://github.com/user-attachments/assets/cc40654e-5f90-4144-8e8b-ba9b2f95a475)
