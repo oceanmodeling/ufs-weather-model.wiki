@@ -122,22 +122,36 @@ datm_in
 
 ![image](https://github.com/user-attachments/assets/99016bd0-610c-4d33-8bed-3c04b2c0f6e7)
 
+The following need be modified:
+
+![image](https://github.com/user-attachments/assets/0c95c5be-b9a3-4349-9799-4ca47e66d64f)
+
 
 data.streams
 
 ![image](https://github.com/user-attachments/assets/87c9abba-3658-415b-ad27-7bdd859cac67)
 
+The following need be modified:
+![image](https://github.com/user-attachments/assets/8ba1e4e8-e1c9-44e0-95d5-f40ee14fab79)
+
+
 model_configure 
 
 ![image](https://github.com/user-attachments/assets/376b93dd-2939-48fd-96f1-4f8d53ecd34c)
+
+The following need be modified:
+
+![image](https://github.com/user-attachments/assets/53605d3e-d2ce-4a91-b8ae-90587964759d)
+
 
 ufs.configure
 
 ![image](https://github.com/user-attachments/assets/7a2fdb35-b306-4560-ab89-a78cfe440c4c)
 ![image](https://github.com/user-attachments/assets/471da44c-465e-4343-864d-41d2548db791)
 
+The following need be modified:
 
-
+![image](https://github.com/user-attachments/assets/de4b6c99-feb9-4601-a1ff-acff0d0ac88a)
 
 
 
