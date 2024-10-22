@@ -87,53 +87,26 @@ To run the regression test
 
 ![image](https://github.com/user-attachments/assets/36e2174d-0651-40e8-a921-a9a0ed9f7635)
 
+Now the RT for atm2sch2ww3 is successfully finished.
 
-The executable file
-`fv3.exe`
+The we go to the run folder which is shown in the above screenshot:` /work2/noaa/nos-surge/yunfangs/demo/stmp/yunfangs/FV3_RT/rt_3398111`
+And then the job folder: `/work2/noaa/nos-surge/yunfangs/demo/stmp/yunfangs/FV3_RT/rt_3398111/coastal_ike_shinnecock_atm2sch2ww3_intel`
 
-For UFS-coastall, it will have same executable for different configuration
+![image](https://github.com/user-attachments/assets/f1e0cba1-ae6f-4252-9075-5b2570908f88)
 
-The run directory
+In this folder:
+The executable file: `fv3.exe`
+The log file on each processor: `PET??.ESMF_LogFile`
+The CDEPS log file: `datm.log`
+The CMEPS log file: `mediator.log`
+The WW3 log file: `log.ww3`
+The WW3 output files: `20080*.out_grd.ww3.nc `
+The SCHISM output files in oldio: `schout_00000?_?.nc`
 
-/work/noaa/nosofs/pvelissa/ufs-coastal_tests/stmp/pvelissa/FV3_RT/rt_414440/coastal_ike_shinnecock_atm2sch_intel
+#To develop our own case by using the template of RT:
 
-Orion-login-3[58] yunfangs$ pwd
-`/work/noaa/nosofs/pvelissa/ufs-coastal_tests/stmp/pvelissa/FV3_RT/rt_414440/coastal_ike_shinnecock_atm2sch_intel/outputs`
-`Orion-login-3[59] yunfangs$ ls -ls -h`
-`total 8.9M`
-`272K -rw-r--r-- 1 pvelissa nosofs 271K Jul 14 11:00 coriolis.out`
-   `0 -rw-r--r-- 1 pvelissa nosofs    0 Jul 14 11:00 fatal.error`
-   `0 -rw-r--r-- 1 pvelissa nosofs    0 Jul 14 11:00 flux.out`
- `92K -rw-r--r-- 1 pvelissa nosofs  91K Jul 14 11:00 global_to_local.prop`
-`104K -rw-r--r-- 1 pvelissa nosofs 104K Jul 14 11:00 JCG.out`
-`436K -rw-r--r-- 1 pvelissa nosofs 434K Jul 14 11:00 local_to_global_000000`
-`428K -rw-r--r-- 1 pvelissa nosofs 428K Jul 14 11:00 local_to_global_000001`
-`416K -rw-r--r-- 1 pvelissa nosofs 416K Jul 14 11:00 local_to_global_000002`
-`176K -rw-r--r-- 1 pvelissa nosofs 176K Jul 14 11:00 mirror.out`
-`4.0K -rw-r--r-- 1 pvelissa nosofs  109 Jul 14 11:00 nonfatal_000000`
-`4.0K -rw-r--r-- 1 pvelissa nosofs  109 Jul 14 11:00 nonfatal_000001`
-`4.0K -rw-r--r-- 1 pvelissa nosofs  109 Jul 14 11:00 nonfatal_000002`
-`8.0K -rw-r--r-- 1 pvelissa nosofs 6.5K Jul 14 11:00 param.out.nml`
-`2.4M -rw-r--r-- 1 pvelissa nosofs 2.4M Jul 14 11:00 schout_000000_1.nc`
-`4.0K -rw-r--r-- 1 pvelissa nosofs 4.0K Jul 14 11:00 schout_000000_2.nc`
-`2.4M -rw-r--r-- 1 pvelissa nosofs 2.4M Jul 14 11:00 schout_000001_1.nc`
-`4.0K -rw-r--r-- 1 pvelissa nosofs 4.0K Jul 14 11:00 schout_000001_2.nc`
-`2.3M -rw-r--r-- 1 pvelissa nosofs 2.3M Jul 14 11:00 schout_000002_1.nc`
-`4.0K -rw-r--r-- 1 pvelissa nosofs 4.0K Jul 14 11:00 schout_000002_2.nc`
-   `0 -rw-r--r-- 1 pvelissa nosofs    0 Jul 14 11:00 subcycling.out`
-`4.0K -rw-r--r-- 1 pvelissa nosofs  201 Jul 14 11:00 total.out`
- `28K -rw-r--r-- 1 pvelissa nosofs  27K Jul 14 11:00 total_TR.out`
+We can copy the job folder  `cp -r coastal_ike_shinnecock_atm2sch2ww3_intel coastal_ike_shinnecock_atm2sch2ww3_intel_copy`
 
-The baseline directory
-`/work/noaa/nosofs/pvelissa/ufs-coastal_tests/stmp/pvelissa/FV3_RT/REGRESSION_TEST/coastal_ike_shinnecock_atm2sch_intel/outputs`
-`Orion-login-3[126] yunfangs$ ls -ls -h /work/noaa/nosofs/pvelissa/ufs-coastal_tests/stmp/pvelissa/FV3_RT/REGRESSION_TEST/coastal_ike_shinnecock_atm2sch_intel/outputs`
-total 7.0M
-2.4M -rw-r--r-- 1 pvelissa nosofs 2.4M Jul 14 11:02 schout_000000_1.nc
-4.0K -rw-r--r-- 1 pvelissa nosofs 4.0K Jul 14 11:02 schout_000000_2.nc
-2.4M -rw-r--r-- 1 pvelissa nosofs 2.4M Jul 14 11:02 schout_000001_1.nc
-4.0K -rw-r--r-- 1 pvelissa nosofs 4.0K Jul 14 11:02 schout_000001_2.nc
-2.3M -rw-r--r-- 1 pvelissa nosofs 2.3M Jul 14 11:02 schout_000002_1.nc
-4.0K -rw-r--r-- 1 pvelissa nosofs 4.0K Jul 14 11:02 schout_000002_2.nc
 
 In UFS-weather, It will find in the common location 
 The directory is created once in the regression test, by using “-c” to create a baseline in the directory
