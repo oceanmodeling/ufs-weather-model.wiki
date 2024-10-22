@@ -115,31 +115,21 @@ Now we need to replace our own WW3 input files:
 SCHISM input files:
 
 
-Use case: I want to start with an existing DATM+SCHISM RT but swap out for my own atm data and mesh: 
-DATM is provided by CDEPS. These are the steps to run an out of the box configuration provided by the DATM+SCHISM RT if your specific atmospheric dataset:
-Create a run directory <run_dir> to work in 
-Inside <run_dir>, create the following subdirectories: restart, inputs, outputs
-Place all SCHISM input files in <run_dir>/inputs (.gr3, etc) 
-Run the RT for atm2sch (e.g. “coastal_ike_shinnecock_atm2sch intel”) 
 
-cd ufs-weather-model/tests/ 
-./rt.sh -l rt_coastal.conf -a <account> -k -n “coastal_ike_shinnecock_atm2sch intel”
-
-From the RT output, copy the following files to <run_dir>: 
-param.nml: sets NWS wind forcing type for SCHISM & other SCHISM settings 
 model_configure 
 ufs.configure : this is the main config file that contains the run sequence which defines the order of steps to run 
 datm_in
 data.streams
-Fv3.exe: this is the ufs model executable for atm2sch 
+Fv3.exe: this is the ufs model executable for atm2sch2ww3 
 fd_ufs.yml: this is the field dictionary yaml file  
 modulefiles/ directory 
 Prepare the data for CDEPS 
 Make sure to consider the coordinate system 
 Subset the data over the SCHISM domain 
 Create an ESMF Mesh file for that data 
-Not straightforward 
-Can use NCO but only for regular lat/lon 
+
+
+
 For curvilinear grid can use NCL, which has functions that create scripgrid def file (an additional nc file that defines your grid): [link ](https://gist.githubusercontent.com/uturuncoglu/587b0eee3b95be9700e156249d939566/raw/d44b2f9245bc68d4934190142bc7d1bf10692db1/gen_scrip.ncl)→ creates scrip.nc
 Use scrip grid def file to use esmf offline tools to convert that file to an esmf mesh file:
 After git clone-ing the ufs coastal model to ufs-coastal directory, run module use <path to ufs-coastal>/modulefiles, and module load ufs_<platform>.intel 
