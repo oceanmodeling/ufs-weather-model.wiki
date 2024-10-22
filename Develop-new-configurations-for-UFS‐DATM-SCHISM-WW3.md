@@ -215,29 +215,29 @@ The directory is created once in the regression test, by using “-c” to creat
 
 To compile the source codes:
 
-Run the new build ./compile.sh <platform> "-DAPP=CSTLS -DNO_PARMETIS=OFF -DOLDIO=ON" "NewRunName" intel YES NO
+Run the new build in the folder of `/work2/noaa/nos-surge/yunfangs/demo/ufs-weather-model/test`s,  `./compile.sh <platform> " -DAPP=CSTLSW -DUSE_ATMOS=ON -DUSE_WW3=ON -DNO_PARMETIS=OFF -DOLDIO=ON -DPDLIB=ON -DBUILD_UTILS=ON " "NewRunName" intel YES NO`
 
-Add to this all SCHISM inputs and atm data 
-Generate ESMFmesh NetCDF file for that atm dataset and store it in the work directory 
-Copy these to the work directory:
+We will received the fv3_NewRunName.exe as the executable file in /work2/noaa/nos-surge/yunfangs/demo/ufs-weather-model/tests
+
+Add to this all SCHISM inputs, WW3 inputs and atm data 
+Generate ESMFmesh NetCDF file for that atm dataset and store it in the work directory with the same procedure.
+Copy the following files from the RT test to the work directory:
 Model_configure, ufs.configure, datm_in, datm.streams, fd_ufs.yml, *.job files 
-One way to get these files is to run a pre-configured test case. They will be saved in the stmp/.../FV3_RT/rt_*/coastal_ike_shinnecock_atm2sch_intel directory 
-Then modify the files as needed 
-Compile SCHISM using the compile.sh script, e.g. ./compile.sh hera "-DAPP=CSTLS -DNO_PARMETIS=OFF -DOLDIO=ON" "coastalS" intel YES NO 
+
+To get these files is to run a pre-configured test case. They will be saved in the stmp/.../FV3_RT/rt_*/coastal_ike_shinnecock_atm2sch_intel directory 
+Then modify the files as needed as above instructions.
+
+Compile SCHISM using the compile.sh script, e.g. ./compile.sh hera "-DAPP=CSTLSW -DNO_PARMETIS=OFF -DOLDIO=ON -DBUILD_UTILS=ON" "coastalS" intel YES NO 
 This will create a build folder build_fv3_coastalS and the executable fv3_coastalS.exe 
 Will also build SCHISM tools in build_fv3_coastalS/bin 
 Copy all the resulting binaries into a new work/bin directory 
 Submit the simulation run/sbatch from within work 
-
 
 Additional notes
 Combining SCHISM output (for OLDIO, which UFS Coastal currently requires) requires a complete ‘stack’ (no partial combine) 
 combine_output11_MPI -n 44 -b 1 -e 31 -w 1 
 In ufs.configure, set debug_level 10 in the OCN section to get .vtk files for each variable
 
-
-
 In UFS-weather, It will find in the common location 
 The directory is created once in the regression test, by using “-c” to create a baseline in the directory
 , this baseline is for intel that will change for gnu and different for different platform
-
