@@ -107,6 +107,96 @@ The SCHISM output files in oldio: `schout_00000?_?.nc`
 
 We can copy the job folder  `cp -r coastal_ike_shinnecock_atm2sch2ww3_intel coastal_ike_shinnecock_atm2sch2ww3_intel_copy`
 
+Then we need to remove all the output and log files: `rm -rf *log* *Log* ufs*.nc 2008* outputs/*`
+
+![image](https://github.com/user-attachments/assets/ed4ac0fa-2227-434e-bd09-f7639084a51e)
+
+Now we need to replace our own WW3 input files:
+SCHISM input files:
+
+
+Use case: I want to start with an existing DATM+SCHISM RT but swap out for my own atm data and mesh: 
+DATM is provided by CDEPS. These are the steps to run an out of the box configuration provided by the DATM+SCHISM RT if your specific atmospheric dataset:
+Create a run directory <run_dir> to work in 
+Inside <run_dir>, create the following subdirectories: restart, inputs, outputs
+Place all SCHISM input files in <run_dir>/inputs (.gr3, etc) 
+Run the RT for atm2sch (e.g. “coastal_ike_shinnecock_atm2sch intel”) 
+
+cd ufs-weather-model/tests/ 
+./rt.sh -l rt_coastal.conf -a <account> -k -n “coastal_ike_shinnecock_atm2sch intel”
+
+From the RT output, copy the following files to <run_dir>: 
+param.nml: sets NWS wind forcing type for SCHISM & other SCHISM settings 
+model_configure 
+ufs.configure : this is the main config file that contains the run sequence which defines the order of steps to run 
+datm_in
+data.streams
+Fv3.exe: this is the ufs model executable for atm2sch 
+fd_ufs.yml: this is the field dictionary yaml file  
+modulefiles/ directory 
+Prepare the data for CDEPS 
+Make sure to consider the coordinate system 
+Subset the data over the SCHISM domain 
+Create an ESMF Mesh file for that data 
+Not straightforward 
+Can use NCO but only for regular lat/lon 
+For curvilinear grid can use NCL, which has functions that create scripgrid def file (an additional nc file that defines your grid): [link ](https://gist.githubusercontent.com/uturuncoglu/587b0eee3b95be9700e156249d939566/raw/d44b2f9245bc68d4934190142bc7d1bf10692db1/gen_scrip.ncl)→ creates scrip.nc
+Use scrip grid def file to use esmf offline tools to convert that file to an esmf mesh file:
+After git clone-ing the ufs coastal model to ufs-coastal directory, run module use <path to ufs-coastal>/modulefiles, and module load ufs_<platform>.intel 
+ESMF_Scrip2Unstruct scrip.nc ESMFmesh.nc 0 ESMF
+Make the necessary changes to the files you copied over for new CDEPS configuration. 
+Datm_in 
+Contains two namelist arguments:
+model_maskfile = & model_meshfile= 
+Both must point to your new mesh file 
+Also includes args for domain size 
+nx_global & ny_global which you can check for your particular mesh using for example ncdump (there is an nc variable called origGridDims) : $ncdump -v origGridDims mesh.nc → gives dimensions nx, ny
+Don’t touch any other namelist options in datm_in 
+Datm.streams 
+All the exported fields are defined in SCHISM-ESMF/src/schism/schism_nuopc_cap.F90. Look for state=importState in this file. 
+Note that: 1) the fields are model dependent (e.g. ROMS requires more fields than SCHISM); 2) SCHISM exported variables currently doesn’t include what’s needed for many of the SCHISM modules like temp, precipitation, etc. 
+CDEPS does the  time & spatial interpolation based on the interpolation parameters set in this file. 
+E.g., the input data could be every 3 hours but the coupling interval can be set differently 
+In this file, check and set the following: 
+Stream_mesh_file01: “name_of_your_new_mesh.nc”
+Check time dimension in your input file. The time dimension needs to have time:calendar, and units are important (note that CDEPS follows CF standard for netcdf files) 
+Stream_data_files input data file 
+Change dates in data.streams to match your run year: yearFirst01, yearLast01, yearAlign01 
+Stream_offset could be important, but prob set to 0
+Stream_data_variables01: “variable_from_data variable_used_by_CDEPS” 
+Look at fd_ufs.yml for names 
+UNITS in atm input: wind needs to be m/s, pressure needs to be in mbar 
+Now change SCHISM related files if needed – only needed if you want to run SCHISM standalone??
+Param.nml – maybe check NWS parameter? 
+??? 
+Model_configure 
+Change forecast hour nhours_fcst
+Ufs.configure 
+Number of total cores in _petlist_bounds needs to be consistent with job submission script 
+Run the new build ./compile.sh <platform> "-DAPP=CSTLS -DNO_PARMETIS=OFF -DOLDIO=ON" "NewRunName" intel YES NO
+
+Use case: I want to create a new configuration using compile.sh (datm+schism)
+Use tests/compile.sh
+Create a work folder 
+Add to this all SCHISM inputs and atm data 
+Generate ESMFmesh NetCDF file for that atm dataset and store it in the work directory 
+Copy these to the work directory:
+Model_configure, ufs.configure, datm_in, datm.streams, fd_ufs.yml, *.job files 
+One way to get these files is to run a pre-configured test case. They will be saved in the stmp/.../FV3_RT/rt_*/coastal_ike_shinnecock_atm2sch_intel directory 
+Then modify the files as needed 
+Compile SCHISM using the compile.sh script, e.g. ./compile.sh hera "-DAPP=CSTLS -DNO_PARMETIS=OFF -DOLDIO=ON" "coastalS" intel YES NO 
+This will create a build folder build_fv3_coastalS and the executable fv3_coastalS.exe 
+Will also build SCHISM tools in build_fv3_coastalS/bin 
+Copy all the resulting binaries into a new work/bin directory 
+Submit the simulation run/sbatch from within work 
+
+
+Additional notes
+Combining SCHISM output (for OLDIO, which UFS Coastal currently requires) requires a complete ‘stack’ (no partial combine) 
+combine_output11_MPI -n 44 -b 1 -e 31 -w 1 
+In ufs.configure, set debug_level 10 in the OCN section to get .vtk files for each variable
+
+
 
 In UFS-weather, It will find in the common location 
 The directory is created once in the regression test, by using “-c” to create a baseline in the directory
