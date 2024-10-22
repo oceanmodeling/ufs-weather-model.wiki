@@ -119,7 +119,13 @@ SCHISM input files:` albedo.gr3 bctides.in hgrid.gr3 hgrid.ll manning.gr3 param.
 For the coupling parts:datm_in  datm.streams  fd_ufs.yaml  model_configure  ufs.configure
 
 datm_in
-
+Datm_in 
+Contains two namelist arguments:
+model_maskfile = & model_meshfile= 
+Both must point to your new mesh file 
+Also includes args for domain size 
+nx_global & ny_global which you can check for your particular mesh using for example ncdump (there is an nc variable called origGridDims) : $ncdump -v origGridDims mesh.nc → gives dimensions nx, ny
+Don’t touch any other namelist options in datm_in 
 ![image](https://github.com/user-attachments/assets/99016bd0-610c-4d33-8bed-3c04b2c0f6e7)
 
 The following need be modified:
@@ -128,6 +134,18 @@ The following need be modified:
 
 
 data.streams
+Datm.streams 
+All the exported fields are defined in SCHISM-ESMF/src/schism/schism_nuopc_cap.F90. Look for state=importState in this file. 
+Note that: 1) the fields are model dependent (e.g. ROMS requires more fields than SCHISM); 2) SCHISM exported variables currently doesn’t include what’s needed for many of the SCHISM modules like temp, precipitation, etc. 
+CDEPS does the  time & spatial interpolation based on the interpolation parameters set in this file. 
+E.g., the input data could be every 3 hours but the coupling interval can be set differently 
+In this file, check and set the following: 
+Stream_mesh_file01: “name_of_your_new_mesh.nc”
+Check time dimension in your input file. The time dimension needs to have time:calendar, and units are important (note that CDEPS follows CF standard for netcdf files) 
+Stream_data_files input data file 
+Change dates in data.streams to match your run year: yearFirst01, yearLast01, yearAlign01 
+Stream_offset could be important, but prob set to 0
+Stream_data_variables01: “variable_from_data variable_used_by_CDEPS” 
 
 ![image](https://github.com/user-attachments/assets/87c9abba-3658-415b-ad27-7bdd859cac67)
 
@@ -138,7 +156,7 @@ The following need be modified:
 model_configure 
 
 ![image](https://github.com/user-attachments/assets/376b93dd-2939-48fd-96f1-4f8d53ecd34c)
-
+Change forecast hour nhours_fcst
 The following need be modified:
 
 ![image](https://github.com/user-attachments/assets/53605d3e-d2ce-4a91-b8ae-90587964759d)
@@ -152,59 +170,22 @@ ufs.configure
 The following need be modified:
 
 ![image](https://github.com/user-attachments/assets/de4b6c99-feb9-4601-a1ff-acff0d0ac88a)
+Number of total cores in _petlist_bounds needs to be consistent with job submission script .
+The `MED_petlist_bounds` should be consistent with job_card, which it the total number of processor used.
+The `ATM_petlist_bounds` is the processors used in CDEPS.
+The `OCN_petlist_bounds` is the processors used in the ocean component, here it is SCHISM.
+The `WAV_petlist_bounds` is the processors used in WWIII.
 
-
-
-
-
-
-
-modulefiles/ directory 
-Prepare the data for CDEPS 
-Make sure to consider the coordinate system 
-Subset the data over the SCHISM domain 
-Create an ESMF Mesh file for that data 
-
-
+mesh_wav is the WW3 mesh file produced by ESMF:
 
 For curvilinear grid can use NCL, which has functions that create scripgrid def file (an additional nc file that defines your grid): [link ](https://gist.githubusercontent.com/uturuncoglu/587b0eee3b95be9700e156249d939566/raw/d44b2f9245bc68d4934190142bc7d1bf10692db1/gen_scrip.ncl)→ creates scrip.nc
 Use scrip grid def file to use esmf offline tools to convert that file to an esmf mesh file:
 After git clone-ing the ufs coastal model to ufs-coastal directory, run module use <path to ufs-coastal>/modulefiles, and module load ufs_<platform>.intel 
 ESMF_Scrip2Unstruct scrip.nc ESMFmesh.nc 0 ESMF
-Make the necessary changes to the files you copied over for new CDEPS configuration. 
-Datm_in 
-Contains two namelist arguments:
-model_maskfile = & model_meshfile= 
-Both must point to your new mesh file 
-Also includes args for domain size 
-nx_global & ny_global which you can check for your particular mesh using for example ncdump (there is an nc variable called origGridDims) : $ncdump -v origGridDims mesh.nc → gives dimensions nx, ny
-Don’t touch any other namelist options in datm_in 
-Datm.streams 
-All the exported fields are defined in SCHISM-ESMF/src/schism/schism_nuopc_cap.F90. Look for state=importState in this file. 
-Note that: 1) the fields are model dependent (e.g. ROMS requires more fields than SCHISM); 2) SCHISM exported variables currently doesn’t include what’s needed for many of the SCHISM modules like temp, precipitation, etc. 
-CDEPS does the  time & spatial interpolation based on the interpolation parameters set in this file. 
-E.g., the input data could be every 3 hours but the coupling interval can be set differently 
-In this file, check and set the following: 
-Stream_mesh_file01: “name_of_your_new_mesh.nc”
-Check time dimension in your input file. The time dimension needs to have time:calendar, and units are important (note that CDEPS follows CF standard for netcdf files) 
-Stream_data_files input data file 
-Change dates in data.streams to match your run year: yearFirst01, yearLast01, yearAlign01 
-Stream_offset could be important, but prob set to 0
-Stream_data_variables01: “variable_from_data variable_used_by_CDEPS” 
-Look at fd_ufs.yml for names 
-UNITS in atm input: wind needs to be m/s, pressure needs to be in mbar 
-Now change SCHISM related files if needed – only needed if you want to run SCHISM standalone??
-Param.nml – maybe check NWS parameter? 
-??? 
-Model_configure 
-Change forecast hour nhours_fcst
-Ufs.configure 
-Number of total cores in _petlist_bounds needs to be consistent with job submission script 
+
+
 Run the new build ./compile.sh <platform> "-DAPP=CSTLS -DNO_PARMETIS=OFF -DOLDIO=ON" "NewRunName" intel YES NO
 
-Use case: I want to create a new configuration using compile.sh (datm+schism)
-Use tests/compile.sh
-Create a work folder 
 Add to this all SCHISM inputs and atm data 
 Generate ESMFmesh NetCDF file for that atm dataset and store it in the work directory 
 Copy these to the work directory:
@@ -234,4 +215,4 @@ The directory is created once in the regression test, by using “-c” to creat
 
 To compile the source codes:
 
-`./compile.sh "hercules" "-DAPP=CSTLS  -DNO_PARMETIS=OFF -DOLDIO=ON" coastal intel NO NO`
+
