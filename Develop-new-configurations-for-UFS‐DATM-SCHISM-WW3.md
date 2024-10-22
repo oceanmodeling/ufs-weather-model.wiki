@@ -95,13 +95,15 @@ And then the job folder: `/work2/noaa/nos-surge/yunfangs/demo/stmp/yunfangs/FV3_
 ![image](https://github.com/user-attachments/assets/f1e0cba1-ae6f-4252-9075-5b2570908f88)
 
 In this folder:
-The executable file: `fv3.exe`
+The executable file for atm2sch2ww3: `fv3.exe`
 The log file on each processor: `PET??.ESMF_LogFile`
 The CDEPS log file: `datm.log`
 The CMEPS log file: `mediator.log`
 The WW3 log file: `log.ww3`
 The WW3 output files: `20080*.out_grd.ww3.nc `
 The SCHISM output files in oldio: `schout_00000?_?.nc`
+Fv3.exe: this is the ufs model executable for `atm2sch2ww3 `
+ this is the field dictionary yaml file: `fd_ufs.yml  `
 
 #To develop our own case by using the template of RT:
 
@@ -111,17 +113,38 @@ Then we need to remove all the output and log files: `rm -rf *log* *Log* ufs*.nc
 
 ![image](https://github.com/user-attachments/assets/ed4ac0fa-2227-434e-bd09-f7639084a51e)
 
-Now we need to replace our own WW3 input files:
-SCHISM input files:
+Now we need to replace our own WW3 input files: `inlet.msh  mod_def.ww3  ww3_shel.nml`
+SCHISM input files:` albedo.gr3 bctides.in hgrid.gr3 hgrid.ll manning.gr3 param.nml vgrid.in watertype.gr3 windrot_geo2proj.gr3`
+
+For the coupling parts:datm_in  datm.streams  fd_ufs.yaml  model_configure  ufs.configure
+
+datm_in
+
+![image](https://github.com/user-attachments/assets/99016bd0-610c-4d33-8bed-3c04b2c0f6e7)
 
 
+data.streams
+
+![image](https://github.com/user-attachments/assets/87c9abba-3658-415b-ad27-7bdd859cac67)
 
 model_configure 
-ufs.configure : this is the main config file that contains the run sequence which defines the order of steps to run 
-datm_in
-data.streams
-Fv3.exe: this is the ufs model executable for atm2sch2ww3 
-fd_ufs.yml: this is the field dictionary yaml file  
+
+![image](https://github.com/user-attachments/assets/376b93dd-2939-48fd-96f1-4f8d53ecd34c)
+
+ufs.configure
+
+![image](https://github.com/user-attachments/assets/7a2fdb35-b306-4560-ab89-a78cfe440c4c)
+![image](https://github.com/user-attachments/assets/471da44c-465e-4343-864d-41d2548db791)
+
+
+
+
+
+
+
+
+
+
 modulefiles/ directory 
 Prepare the data for CDEPS 
 Make sure to consider the coordinate system 
