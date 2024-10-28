@@ -2,14 +2,15 @@
 
 ### **List of Model Components:**
 
-| Component | Build  | Tested   | Issues  |
-|-----------|--------|----------|---------|
-| [ADCIRC](https://github.com/oceanmodeling/adcirc) | Done   | Done   | None |
-| [FVCOM](https://github.com/oceanmodeling/fvcom) | Done   | Done   | Reproducibility issue |
-| [SCHISM](https://github.com/oceanmodeling/schism) & [SCHISM-ESMF](https://github.com/oceanmodeling/schism-esmf) | Done   | Done     | None |
-| [ROMS](https://github.com/oceanmodeling/roms) | Done   | Done     | None |
-| [WW3](https://github.com/oceanmodeling/ww3) | Done   | Done   | None |
-| [PAHM](https://github.com/noaa-ocs-modeling/PaHM) | Done   | Partly   | None |
+| Component | Build  | Tested   | Issues  | Hash of Upstream |
+|-----------|--------|----------|---------|------------------|
+| [ADCIRC](https://github.com/oceanmodeling/adcirc) | Done | Done | None | |
+| [FVCOM](https://github.com/oceanmodeling/fvcom) | Done | Done | Reproducibility issue | |
+| [SCHISM](https://github.com/oceanmodeling/schism) | Done | Done | None | synced with [d40008f](https://github.com/schism-dev/schism/commit/d40008fa52bad5fd361644a9f738dbe69d04cada)|
+| [SCHISM-ESMF](https://github.com/oceanmodeling/schism-esmf) | Done | Done | None | synced with [2c9d178](https://github.com/oceanmodeling/schism-esmf/commit/2c9d1784d7c6f1c7e0b9d5c3f83ebca1a14cbd90)|
+| [ROMS](https://github.com/oceanmodeling/roms) | Done | Done | None | |
+| [WW3](https://github.com/oceanmodeling/ww3) | Done | Done | None | |
+| [PAHM](https://github.com/noaa-ocs-modeling/PaHM) | Done | Partly | None | synced with [3bca960](https://github.com/noaa-ocs-modeling/PaHM/commit/3bca960fb596531bf9f2d7c8c17b22aa4c19d35c) |
 
 ### **List of Regression Tests:**
 
